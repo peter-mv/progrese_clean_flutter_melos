@@ -1,7 +1,7 @@
 # Database & Sync Strategy
 
-- **Persistencia Local:** Toda la lógica de la aplicación debe interactuar primero con **Drift (SQLite)**.
-- **Sincronización:**
-  - Las tablas de Drift deben reflejar las tablas de Supabase.
-  - Usa flags de sincronización (ej. `last_synced_at`, `is_dirty`) para gestionar el envío de datos a Supabase cuando el dispositivo esté online.
-- **Migraciones:** No modifiques la base de datos local manualmente. Usa `supabase db diff` para generar migraciones SQL.
+- **Local Persistence:** All application logic must first interact with **Drift (SQLite)**.
+- **Synchronization:**
+  - Drift tables must reflect Supabase tables.
+  - Use synchronization flags (e.g., `last_synced_at`, `is_dirty`) to manage data transmission to Supabase when the device is online.
+- **Migrations:** Do not modify the local database manually. Use `supabase db diff` to generate SQL migrations.

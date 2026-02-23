@@ -1,33 +1,32 @@
 ---
-description: Inicializa y valida el entorno de desarrollo. SI ESTE PROCESO FALLA, EL AGENTE DEBE CONSULTAR 'TROUBLESHOOTING.md' Y NO INTENTAR MODIFICAR CÓDIGO.
+description: Initializes and validates the development environment. IF THIS PROCESS FAILS, THE AGENT MUST CONSULT 'TROUBLESHOOTING.md' AND NOT ATTEMPT TO MODIFY CODE.
 ---
 
-1. Validar prerrequisitos del sistema (CRÍTICO)
-   - Verificar instalación de Flutter (`flutter --version`). Si falla, ABORTAR y pedir al usuario instalar Flutter.
-   - Verificar instalación de Docker (`docker --version`). Si falla, ABORTAR y pedir instalar Docker Desktop.
-   - Verificar instalación de Supabase CLI (`supabase --version` o `npx supabase --version`).
-     - Si ambos fallan, ABORTAR y pedir instalación manual (ver README.md).
+1. Validate System Prerequisites (CRITICAL)
+   - Verify `mise` installation (`mise --version`). If missing, ask the user to install it.
+   - Trust and install tools: `mise trust && mise install`.
+   - Verify Flutter via mise: `mise x -- flutter --version`.
+   - Verify Docker installation (`docker --version`). If it fails, ABORT and ask the user to install Docker Desktop.
+   - Verify Supabase CLI installation (`supabase --version`).
 
-2. Bootstrapping del Proyecto
+2. Project Bootstrapping
    // turbo
-   - Ejecutar `dart pub global activate melos`
+   - Run `mise x -- dart pub global activate melos`
    // turbo
-   - Ejecutar `melos bootstrap`
+   - Run `mise x -- melos bootstrap`
 
-3. Configuración de Backend (Local)
+3. Backend Configuration (Local)
    // turbo
-   - Ejecutar `supabase start` (o `npx supabase start` si es local via NPM) para asegurar que el backend local esté corriendo.
+   - Run `supabase start` to ensure the local backend is running.
 
-4. Generación de Código
+4. Code Generation
    // turbo
-   - Ejecutar `melos run build:runner` para generar archivos *.g.dart y *.freezed.dart base.
+   - Run `mise x -- melos run build:runner` to generate base *.g.dart and *.freezed.dart files.
 
-5. Validación Final
+5. Final Validation
    // turbo
-   - Ejecutar `melos run analyze` para confirmar que no hay errores estáticos.
-   // turbo
-   - Ejecutar `melos run test` para validar el estado base del proyecto.
+   - Run `mise x -- melos run validate` to confirm there are no static errors.
 
-6. Confirmación y Ejecución
-   - Ejecutar `cd apps/flutter_app && flutter run -d chrome`
-   - Verificar que aparezca en pantalla: "Entorno Totalmente Instalado"
+6. Confirmation and Execution
+   - Run `cd apps/flutter_app && flutter run -d chrome`
+   - Verify that "Environment Fully Installed" appears on the screen.

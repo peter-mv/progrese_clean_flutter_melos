@@ -1,29 +1,39 @@
 ---
-description: Valida el código contra las reglas de CI/CD para asegurar que no romperá el pipeline al subir.
+description: Validates the code against CI/CD rules to ensure it won't break the pipeline on upload.
 ---
 
-Este workflow **DEBE** ejecutarse antes de que el agente considere una tarea como "Completada".
+This workflow **MUST** be executed before the agent considers a task "Completed".
 
-1. **Generación de Código**
+1. **Code Generation**
    // turbo
-   - Ejecuta `melos run build:runner`
-   *Razón:* Asegura que todos los archivos *.g.dart y *.freezed.dart estén actualizados y no falten referencias.
+   - Run `melos run build:runner`
+   *Reason:* Ensures all *.g.dart and *.freezed.dart files are up to date and no references are missing.
 
-2. **Análisis Estático (Linter)**
+2. **Auto-Fix (Linter)**
    // turbo
-   - Ejecuta `melos run analyze`
-   *Razón:* Verifica reglas de `analysis_options.yaml` (Very Good Analysis + 120 chars).
-   *Acción si falla:* El agente DEBE corregir los errores linter antes de continuar.
+   - Run `melos exec -- "dart fix --apply"`
+   *Reason:* Automatically resolves simple linting issues and updates deprecated APIs.
 
-3. **Pruebas (Tests)**
+3. **Static Analysis (Linter)**
    // turbo
-   - Ejecuta `melos run test`
-   *Razón:* Asegura que los cambios no rompieron lógica existente.
-   *Acción si falla:* Diagnosticar y corregir el test fallido.
+   - Run `melos run analyze`
+   *Reason:* Verifies `analysis_options.yaml` rules (Very Good Analysis + Fail Fast + Design System).
+   *Action if fails:* The agent MUST correct linter errors before continuing.
 
-4. **Verificación de Base de Datos (Si aplica)**
-   - Si hubo cambios en `packages/database`, verificar migraciones.
-   *Nota:* Supabase local debe estar activo.
+4. **Code Formatting**
+   // turbo
+   - Run `melos exec -- "dart format ."`
+   *Reason:* Ensures consistent code style (120 chars) and avoids diff noise.
 
-5. **Aprobación final**
-   - Si los pasos 2 y 3 pasan exitosamente -> El código es seguro para Commit/Push.
+5. **Testing (Tests)**
+   // turbo
+   - Run `melos run test`
+   *Reason:* Ensures changes didn't break existing logic.
+   *Action if fails:* Diagnose and fix the failing test.
+
+6. **Database Verification (If applicable)**
+   - If there were changes in `packages/database`, verify migrations.
+   *Note:* Local Supabase must be active.
+
+7. **Final Approval**
+   - If steps 3 and 5 pass successfully -> The code is safe to Commit/Push.

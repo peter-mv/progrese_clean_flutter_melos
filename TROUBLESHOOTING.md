@@ -1,56 +1,56 @@
-# Guía de Solución de Problemas (Troubleshooting)
+# Troubleshooting Guide
 
-Este documento detalla los problemas más comunes durante la instalación y cómo resolverlos sin alterar la configuración base del proyecto.
+This document details common issues during installation and how to resolve them without altering the project's base configuration.
 
-## 🛑 Problemas Críticos de Infraestructura
+## 🛑 Critical Infrastructure Issues
 
-### 1. Error: `Docker is not running` o `Connection refused` al iniciar Supabase
-- **Causa**: Docker Desktop no está iniciado o WSL2 no responde.
-- **Solución Manual**:
-  1. Abre Docker Desktop.
-  2. Espera a ver el indicador verde en la esquina inferior izquierda.
-  3. Ejecuta `supabase start` nuevamente.
-- **Comportamiento del Agente**: El agente debe abortar y pedirte que inicies Docker. **Nunca** debe intentar reconfigurar la red de Docker.
+### 1. Error: `Docker is not running` or `Connection refused` when starting Supabase
+- **Cause**: Docker Desktop is not started or WSL2 is not responding.
+- **Manual Solution**:
+  1. Open Docker Desktop.
+  2. Wait to see the green indicator in the bottom-left corner.
+  3. Run `supabase start` again.
+- **Agent Behavior**: The agent must abort and ask you to start Docker. It **must never** attempt to reconfigure the Docker network.
 
 ### 2. Error: `Port 54321 is already in use`
-- **Causa**: Tienes otra instancia de Supabase o Postgres corriendo.
-- **Solución Manual**:
-  1. Ejecuta `supabase stop --no-backup`.
-  2. O mata el proceso que usa el puerto: `netstat -ano | findstr :54321` y `taskkill /PID <PID> /F`.
-- **Qué NO hacer**: No cambies el puerto en `config.toml` solo para que funcione temporalmente. Esto rompe la consistencia del equipo.
+- **Cause**: You have another instance of Supabase or Postgres running.
+- **Manual Solution**:
+  1. Run `supabase stop --no-backup`.
+  2. Or kill the process using the port: `netstat -ano | findstr :54321` and `taskkill /PID <PID> /F`.
+- **What NOT to do**: Do not change the port in `config.toml` just to make it work temporarily. This breaks team consistency.
 
-## 📦 Problemas de Dependencias (Melos/Flutter)
+## 📦 Dependency Issues (Melos/Flutter)
 
-### 3. Error: `Melos bootstrap failed` o `Pub get failed`
-- **Causa**: Conflictos en `pubspec.lock` o versiones de Dart incompatibles.
-- **Solución**:
+### 3. Error: `Melos bootstrap failed` or `Pub get failed`
+- **Cause**: Conflicts in `pubspec.lock` or incompatible Dart versions.
+- **Solution**:
   ```powershell
-  # Limpieza profunda segura
+  # Safe deep clean
   melos clean
   flutter clean
-  rm pubspec.lock # En la raíz y paquetes si es necesario
+  rm pubspec.lock # In the root and packages if necessary
   melos bootstrap
   ```
 
 ### 4. Error: `BuildRunner` Conflicting outputs
-- **Causa**: Archivos generados `.g.dart` o `.freezed.dart` antiguos no coinciden con el nuevo código.
-- **Solución**:
-  El comando de setup ya incluye `--delete-conflicting-outputs`, pero si persiste:
-  1. Borra manualmente los archivos problemáticos.
-  2. Corre `melos run build:runner`.
+- **Cause**: Old generated `.g.dart` or `.freezed.dart` files do not match the new code.
+- **Solution**:
+  The setup command already includes `--delete-conflicting-outputs`, but if it persists:
+  1. Manually delete the problematic files.
+  2. Run `melos run build:runner`.
 
-## 🤖 Prevención de "Agent Chaos" (Reglas anti-rotura)
+## 🤖 Preventing "Agent Chaos" (Anti-breakage rules)
 
-Para evitar que el Agente AI intente "arreglar" el código cuando el problema es el entorno:
+To prevent the AI Agent from attempting to "fix" the code when the problem is the environment:
 
-1. **Regla de Oro**: Si falla un comando de infraestructura (`docker`, `supabase`, `melos bootstrap`), el error es el **ENTORNO**, no el CÓDIGO.
-   - **Acción**: El Agente debe detenerse y reportar el error de entorno.
-   - **Prohibido**: Modificar `pubspec.yaml` o código Dart para "evadir" el error.
+1. **Golden Rule**: If an infrastructure command fails (`docker`, `supabase`, `melos bootstrap`), the error is the **ENVIRONMENT**, not the CODE.
+   - **Action**: The Agent must stop and report the environment error.
+   - **Forbidden**: Modifying `pubspec.yaml` or Dart code to "evade" the error.
 
-2. **Validación de Puertos**: Antes de culpar a la configuración de Supabase, verificar si el puerto está libre.
+2. **Port Validation**: Before blaming the Supabase configuration, check if the port is free.
 
-3. **Symlinks en Windows**:
-   - Melos usa enlaces simbólicos. Si fallan, asegúrate de tener `Developer Mode` activado en Windows o correr la terminal como Administrador.
+3. **Symlinks on Windows**:
+   - Melos uses symbolic links. If they fail, ensure you have `Developer Mode` enabled in Windows or run the terminal as Administrator.
 
 ---
-_Si el problema persiste tras intentar estos pasos, contacta al Tech Lead y NO permitas que el Agente reescriba archivos de configuración._
+_If the issue persists after trying these steps, contact the Tech Lead and DO NOT allow the Agent to rewrite configuration files._

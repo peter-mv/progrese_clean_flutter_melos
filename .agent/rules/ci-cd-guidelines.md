@@ -1,7 +1,7 @@
 # CI/CD & Git Workflow
 
-- **Control de Versiones:** Los commits deben seguir el estándar de [Conventional Commits](www.conventionalcommits.org).
+- **Version Control:** Commits must follow the [Conventional Commits](www.conventionalcommits.org) standard.
 - **GitHub Actions:** 
-  - El pipeline debe ejecutarse en cada Pull Request.
-  - Debe incluir: `melos run analyze`, `melos run test` y `supabase db verify`.
-- **Despliegue:** El despliegue a producción es automático solo si el pipeline de GitHub Actions termina en verde.
+  - The pipeline must run on every Pull Request.
+  - It must include: `melos run analyze`, `melos run test`, and `supabase db verify`.
+- **Deployment:** Production deployment is automatic only if the GitHub Actions pipeline finishes successfully (green).

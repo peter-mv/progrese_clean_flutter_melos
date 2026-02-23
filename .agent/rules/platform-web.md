@@ -4,23 +4,23 @@ trigger: always_on
 
 # Flutter Web Guidelines
 
-Este proyecto está optimizado para **Web**. El agente debe seguir estas reglas adicionales:
+This project is optimized for **Web**. The agent must follow these additional rules:
 
-## 🌐 Consideraciones Web First
-1. **No usar `dart:io`**: Evita importar `dart:io` (File, Platform) en código compartido. Usa `universal_html` o chequeos `kIsWeb` si es estrictamente necesario.
-2. **Navegación**: Usa **GoRouter** (o similar configurado) para soportar Deeplinking y URLs limpias en el navegador.
+## 🌐 Web-First Considerations
+1. **Do not use `dart:io`**: Avoid importing `dart:io` (File, Platform) in shared code. Use `universal_html` or `kIsWeb` checks if strictly necessary.
+2. **Navigation**: Use **GoRouter** (or a similar configuration) to support Deep Linking and clean URLs in the browser.
 3. **Responsive Design**:
-   - Todo componente debe ser *responsive*.
-   - Usa `LayoutBuilder` o breakpoints predefinidos en `core_ui`.
-   - Recuerda que el usuario puede redimensionar la ventana en cualquier momento.
+   - Every component must be *responsive*.
+   - Use `LayoutBuilder` or predefined breakpoints in `core_ui`.
+   - Remember that the user can resize the window at any time.
 
-## 📦 Dependencias Web
-- Asegúrate de que los paquetes agregados tengan soporte oficial para **Web**.
-- Prefiere `shared_preferences` o `hive` (limitado) / `drift` (WebAssembly) para persistencia.
+## 📦 Web Dependencies
+- Ensure that added packages have official **Web** support.
+- Prefer `shared_preferences` or `hive` (limited) / `drift` (WebAssembly) for persistence.
 
-## 🚀 Despliegue Web
-- El build de producción se genera con:
+## 🚀 Web Deployment
+- The production build is generated with:
   ```bash
   flutter build web --release
   ```
-- (Configura `--wasm` solo si el entorno lo soporta, sino usa html/canvas kit default).
+- (Configure `--wasm` only if the environment supports it, otherwise use default html/canvas kit).

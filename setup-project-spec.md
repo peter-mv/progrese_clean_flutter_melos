@@ -1,74 +1,74 @@
-# Especificación Maestra: Configuración de Proyecto Flutter 2026
+# Master Specification: Flutter Project Setup 2026
 
-## 1. Objetivo
-Inicializar un entorno de desarrollo profesional para **Flutter Web** bajo el modelo "Local-First" y "Producción Protegida".
-Este documento es la **fuente de verdad** para la configuración del proyecto.
+## 1. Objective
+Initialize a professional development environment for **Flutter Web** under the "Local-First" and "Protected Production" model.
+This document is the **source of truth** for the project configuration.
 
-## 2. Estructura del Monorepo (Melos)
-El proyecto está organizado como un Monorepo para separar capas de lógica:
+## 2. Monorepo Structure (Melos)
+The project is organized as a Monorepo to separate logic layers:
 
-- **/packages/core_ui**: Componentes reutilizables, Diseño y Riverpod compartido.
-- **/packages/database**: Lógica de base de datos local (Drift/SQLite) y modelos.
-- **/packages/api_client**: Conexión con Supabase y lógica de red.
-- **/apps/flutter_app**: Aplicación principal que orquesta los paquetes.
+- **/packages/core_ui**: Reusable components, Design, and shared Riverpod.
+- **/packages/database**: Local database logic (Drift/SQLite) and models.
+- **/packages/api_client**: Connection with Supabase and network logic.
+- **/apps/flutter_app**: Main application that orchestrates the packages.
 
-### Estructura Interna de Paquetes
-Cada paquete sigue **Clean Architecture**:
-- `domain/`: Entidades y casos de uso.
-- `infrastructure/`: Repositorios y fuentes de datos.
-- `presentation/`: Providers de Riverpod y Widgets.
+### Internal Package Structure
+Each package follows **Clean Architecture**:
+- `domain/`: Entities and use cases.
+- `infrastructure/`: Repositories and data sources.
+- `presentation/`: Riverpod providers and Widgets.
 
-### Navegación
-- **Router Principal**: `GoRouter` para manejo de rutas estándar y Deep Links.
-- **Flujos de Estado**: `flow_builder` para wizards o flujos complejos anidados.
+### Navigation
+- **Main Router**: `GoRouter` for standard route handling and Deep Links.
+- **State Flows**: `flow_builder` for wizards or complex nested flows.
 
-## 3. Configuración de Backend (Supabase Local)
-**REGLA CRÍTICA**: El desarrollo es estrictamente LOCAL.
-- **URL**: `http://127.0.0.1:54321` (O `10.0.2.2` para emulador Android).
-- **PROHIBIDO**: Configurar URLs externas en desarrollo.
+## 3. Backend Configuration (Local Supabase)
+**CRITICAL RULE**: Development is strictly LOCAL.
+- **URL**: `http://127.0.0.1:54321` (Or `10.0.2.2` for Android emulator).
+- **FORBIDDEN**: Configuring external URLs in development.
 
-### Pasos de Inicio
-1. **Docker**: Asegurar que Docker Desktop esté corriendo.
-2. **Supabase**: Ejecutar `supabase start`.
-3. **Studio**: Verificar acceso a `http://localhost:54323`.
+### Start Steps
+1. **Docker**: Ensure Docker Desktop is running.
+2. **Supabase**: Run `supabase start`.
+3. **Studio**: Verify access to `http://localhost:54323`.
 
-## 4. Gestión de Estado y Datos
-- **Riverpod**: Usado para inyección de dependencias y gestión de estado.
-- **Drift**: Persistencia local (Offline-First).
-- **Supabase**: Backend remoto con sincronización (manual o vía repositorio).
+## 4. State and Data Management
+- **Riverpod**: Used for dependency injection and state management.
+- **Drift**: Local persistence (Offline-First).
+- **Supabase**: Remote backend with synchronization (manual or via repository).
 
-## 5. Comandos de Activación (Workflow)
-Ejecutar en orden para configurar una nueva máquina:
+## 5. Activation Commands (Workflow)
+Execute in order to configure a new machine:
 
-1. **Instalar Herramientas Globales**:
+1. **Install Global Tools**:
    ```bash
    dart pub global activate melos
    ```
 
 2. **Bootstrapping**:
-   Enlaza todos los paquetes locales.
+   Links all local packages.
    ```bash
    melos bootstrap
    ```
 
-3. **Generación de Código**:
-   Ejecuta `build_runner` en todos los paquetes.
+3. **Code Generation**:
+   Runs `build_runner` in all packages.
    ```bash
    melos run build:runner
    ```
 
-4. **Validación**:
-   Corre análisis y pruebas.
+4. **Validation**:
+   Runs analysis and tests.
    ```bash
    melos run analyze
    melos run test
    ```
 
 ## 6. CI/CD (GitHub Actions)
-El pipeline valida:
-- Formato (`melos run analyze`)
-- Pruebas (`melos run test`)
-- Migraciones de Supabase.
+The pipeline validates:
+- Format (`melos run analyze`)
+- Tests (`melos run test`)
+- Supabase migrations.
 
 ---
-**Nota para el Agente**: Leer este archivo antes de realizar cambios estructurales o de configuración.
+**Note for the Agent**: Read this file before making structural or configuration changes.
