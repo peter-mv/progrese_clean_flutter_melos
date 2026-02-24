@@ -2,7 +2,7 @@ import 'package:api_client/api_client.dart';
 import 'package:core/core.dart';
 import 'package:flutter/material.dart';
 
-import 'main.dart'; // Import MyApp
+import 'package:flutter_app/main.dart'; // Import MyApp
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

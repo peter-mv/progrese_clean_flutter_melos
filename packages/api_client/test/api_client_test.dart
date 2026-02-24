@@ -1,6 +1,5 @@
-import 'package:flutter_test/flutter_test.dart';
-
 import 'package:api_client/api_client.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('ApiClient client getter throws if not initialized', () {

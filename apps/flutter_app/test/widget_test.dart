@@ -6,9 +6,8 @@
 // tree, read text, and verify that the values of widget properties are correct.
 
 import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
-
 import 'package:flutter_app/main.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   testWidgets('Router navigation smoke test', (WidgetTester tester) async {
@@ -17,7 +16,7 @@ void main() {
     await tester.pumpAndSettle(); // Wait for navigation
 
     // Verify that our clean message is present.
-    expect(find.text('Entorno Totalmente Instalado'), findsOneWidget);
+    expect(find.text('Environment Fully Installed'), findsOneWidget);
 
     // Verify no legacy counter elements exist
     expect(find.byIcon(Icons.add), findsNothing);
