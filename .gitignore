@@ -41,3 +41,6 @@ pubspec_overrides.yaml
 
 # Supabase
 supabase/.temp/
+
+# Node
+node_modules/
