@@ -1,5 +1,3 @@
-/// A Calculator.
-class Calculator {
-  /// Returns [value] plus 1.
-  int addOne(int value) => value + 1;
-}
+export 'src/sync/sync_coordinator.dart';
+export 'src/sync/syncable_repository.dart';
+export 'src/sync/syncable_table.dart';

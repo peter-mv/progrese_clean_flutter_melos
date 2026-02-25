@@ -3,14 +3,44 @@ description: A new Flutter Web Clean Architecture workspace managed by Melos.
 publish_to: 'none'
 
 environment:
-  sdk: '>=3.0.0 <4.0.0'
+  sdk: ^3.10.4
+
+workspace:
+  - apps/flutter_app
+  - packages/api_client
+  - packages/core
+  - packages/core_ui
+  - packages/database
 
 dev_dependencies:
-  dart_code_metrics: ^5.7.0
+  custom_lint: any
   melos: ^7.0.0
+  riverpod_lint: any
   very_good_analysis: ^10.0.0
 
 dependency_overrides:
   file: ^7.0.0
   http: ^1.2.0
   pub_updater: ^0.4.0
+
+melos:
+  command:
+    bootstrap:
+      usePubspecOverrides: true
+      hooks:
+        post: dart pub get
+  scripts:
+    analyze:
+      run: melos exec -- "dart analyze ."
+      description: Run analysis in all packages.
+    test:
+      run: melos exec --dir-exists=test -- "flutter test"
+      description: Run tests in all packages.
+    build:runner:
+      run: melos exec --depends-on=build_runner -- "dart run build_runner build --delete-conflicting-outputs"
+      description: Run build_runner in all packages that depend on it.
+    validate:
+      run: |
+        melos run analyze && \
+        melos run test
+      description: Run full validation suite (Analyzer + Tests).

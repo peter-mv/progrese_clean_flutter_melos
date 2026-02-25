@@ -1,39 +1,39 @@
 # Design System & UI Guidelines
 
-Este archivo es la **fuente de verdad** para el diseño visual. El agente consultará este documento antes de crear cualquier interfaz para asegurar consistencia.
+This file is the **source of truth** for visual design. The agent will consult this document before creating any interface to ensure consistency.
 
-## 📍 Ubicación del Código
-Todos los componentes de diseño deben residir en el paquete: `packages/core_ui`.
+## 📍 Code Location
+All design components must reside in the package: `packages/core_ui`.
 
-## 🎨 Paleta de Colores (Theme)
-Define aquí los colores semánticos que el agente debe usar (evita hardcodear Hex codes en los widgets, usa `Theme.of(context)`).
+## 🎨 Color Palette (Theme)
+Define semantic colors here that the agent should use (avoid hardcoding Hex codes in widgets, use `Theme.of(context)`).
 
-- **Primary:** `BrandColor.primary` (Definir color aquí, ej: Azul #0052CC)
+- **Primary:** `BrandColor.primary` (Define color here, e.g.: Blue #0052CC)
 - **Secondary:** ...
 - **Background:** ...
 - **Error:** ...
 
-## 🔤 Tipografía (TextStyles)
-Usa los estilos predefinidos en el `TextTheme`. 
-Instrucciones para el agente: "Nunca uses `TextStyle(fontSize: 20)`, usa `AppTextStyles.h1` o `Theme.of(context).textTheme.headlineLarge`".
+## 🔤 Typography (TextStyles)
+Use the predefined styles in the `TextTheme`. 
+Instructions for the agent: "Never use `TextStyle(fontSize: 20)`, use `AppTextStyles.h1` or `Theme.of(context).textTheme.headlineLarge`".
 
 - **H1 / Headline Large:** ...
 - **Body / Body Medium:** ...
 - **Caption / Label Small:** ...
 
-## 🧩 Componentes Globales
-Lista aquí los widgets que el agente **DEBE PREFERIR** sobre los widgets nativos de Flutter.
+## 🧩 Global Components
+List here the widgets that the agent **MUST PREFER** over native Flutter widgets.
 
-### Botones
-- **PrimaryAction:** Usar `AppPrimaryButton` (en `packages/core_ui/lib/src/widgets/buttons.dart`).
-- **SecondaryAction:** Usar `AppOutlinedButton`.
+### Buttons
+- **PrimaryAction:** Use `AppPrimaryButton` (in `packages/core_ui/lib/src/widgets/buttons.dart`).
+- **SecondaryAction:** Use `AppOutlinedButton`.
 
 ### Inputs
-- **TextFields:** Usar `AppTextField` con validación integrada.
+- **TextFields:** Use `AppTextField` with integrated validation.
 
 ### Layouts
-- **PageContainer:** Wrapper estándar para todas las pantallas con Padding y SafeArea seguros.
-- **Loading:** Usar `AppLoadingIndicator` (no `CircularProgressIndicator` crudos).
+- **PageContainer:** Standard wrapper for all screens with safe Padding and SafeArea.
+- **Loading:** Use `AppLoadingIndicator` (not raw `CircularProgressIndicator`).
 
 ---
-*Nota para el Desarrollador: Mantén este archivo actualizado. Si creas un nuevo componente "Standard", agrégalo aquí para que el agente sepa que existe y lo utilice.*
+*Note for the Developer: Keep this file updated. If you create a new "Standard" component, add it here so the agent knows it exists and uses it.*

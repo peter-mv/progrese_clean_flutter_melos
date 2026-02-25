@@ -12,7 +12,7 @@ final router = GoRouter(
             children: [
               Icon(Icons.check_circle, color: Colors.green, size: 64),
               SizedBox(height: 16),
-              Text('Entorno Totalmente Instalado', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+              Text('Environment Fully Installed', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
               Text('Progrese App (GoRouter + Melos + Supabase)'),
             ],
           ),

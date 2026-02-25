@@ -41,3 +41,7 @@ pubspec_overrides.yaml
 
 # Supabase
 supabase/.temp/
+supabase/.branches/
+
+# Node
+node_modules/

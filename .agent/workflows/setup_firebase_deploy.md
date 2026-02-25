@@ -1,51 +1,51 @@
 ---
-description: Configura las credenciales y el proyecto para habilitar el Despliegue Continuo (CD) a Firebase.
+description: Configures credentials and the project to enable Continuous Deployment (CD) to Firebase.
 ---
 
-# Guía de Configuración: Despliegue Continuo a Firebase
+# Configuration Guide: Continuous Deployment to Firebase
 
-Tu repositorio ya tiene el pipeline configurado (`.github/workflows/main_pipeline.yml`), pero **GitHub necesita permiso** para hablar con Firebase.
+Your repository already has the pipeline configured (`.github/workflows/main_pipeline.yml`), but **GitHub needs permission** to talk to Firebase.
 
-Sigue estos pasos únicos para conectar los cables.
+Follow these one-time steps to connect the dots.
 
-## 1. Crear Proyecto en Firebase Console
-1. Ve a [console.firebase.google.com](https://console.firebase.google.com/).
-2. Crea un nuevo proyecto (o usa uno existente).
-3. **Importante**: Copia el `Project ID` (ej: `progrese-app-v1`).
+## 1. Create Project in Firebase Console
+1. Go to [console.firebase.google.com](https://console.firebase.google.com/).
+2. Create a new project (or use an existing one).
+3. **Important**: Copy the `Project ID` (e.g.: `progrese-app-v1`).
 
-## 2. Configurar el Pipeline
-1. Abre el archivo `.github/workflows/main_pipeline.yml` en este repo.
-2. Busca la línea `projectId: progrese-prod` (al final del archivo).
-3. Cambia `progrese-prod` por tu `Project ID` real.
+## 2. Configure the Pipeline
+1. Open the `.github/workflows/main_pipeline.yml` file in this repo.
+2. Look for the line `projectId: progrese-prod` (at the end of the file).
+3. Change `progrese-prod` to your actual `Project ID`.
 
-## 3. Obtener Credenciales (Service Account)
-Necesitamos una llave para que GitHub Actions pueda desplegar sin que tú inicies sesión.
+## 3. Obtain Credentials (Service Account)
+We need a key so that GitHub Actions can deploy without you logging in.
 
-1. Instala Firebase CLI (si no lo tienes):
+1. Install Firebase CLI (if you don't have it):
    ```bash
    npm install -g firebase-tools
    ```
-2. Loguéate:
+2. Log in:
    ```bash
    firebase login
    ```
-3. **Generar el token para GitHub**:
-   Este comando configurará automáticamente el secreto en tu repositorio si tienes permisos de admin:
+3. **Generate the token for GitHub**:
+   This command will automatically set up the secret in your repository if you have admin permissions:
    ```bash
    firebase init hosting:github
    ```
-   *   Sigue las instrucciones.
-   *   Cuando te pregunte "For which GitHub repository would you like to set up a GitHub workflow?", escribe: `usuario/repo` (tu usuario y nombre de repo).
-   *   Esto creará el secreto `FIREBASE_SERVICE_ACCOUNT` automáticamente en GitHub.
+   *   Follow the instructions.
+   *   When it asks "For which GitHub repository would you like to set up a GitHub workflow?", type: `user/repo` (your user and repo name).
+   *   This will create the `FIREBASE_SERVICE_ACCOUNT` secret automatically on GitHub.
 
-   **Alternativa Manual (si el comando falla)**:
-   1. Ve a la configuración de tu proyecto en Firebase Console > Cuentas de Servicio.
-   2. Genera una nueva clave privada (descarga el JSON).
-   3. Ve a tu Repo en GitHub > Settings > Secrets and variables > Actions.
-   4. Crea un **New Repository Secret**:
-      - Nombre: `FIREBASE_SERVICE_ACCOUNT`
-      - Valor: (Pega todo el contenido del JSON descargado).
+   **Manual Alternative (if the command fails)**:
+   1. Go to your project settings in Firebase Console > Service Accounts.
+   2. Generate a new private key (download the JSON).
+   3. Go to your Repo on GitHub > Settings > Secrets and variables > Actions.
+   4. Create a **New Repository Secret**:
+      - Name: `FIREBASE_SERVICE_ACCOUNT`
+      - Value: (Paste the entire content of the downloaded JSON).
 
-## 4. Probar
-Haz un push a la rama `main`.
-- Si todo está bien, verás en la pestaña "Actions" de GitHub que se ejecuta el trabajo `Deploy to Firebase Hosting` y tu web estará online en minutos.
+## 4. Test
+Push to the `main` branch.
+- If everything is correct, you will see in the "Actions" tab of GitHub that the `Deploy to Firebase Hosting` job runs and your website will be online in minutes.

@@ -1,8 +1,8 @@
 # Clean Architecture & Monorepo Rules
 
-- **Estructura Melos:** Los paquetes deben dividirse en `core`, `ui`, y `features`.
-- **Capas de Clean Architecture:**
-  - **Domain:** Entidades y contratos (interfaces). Sin dependencias externas.
-  - **Data:** Implementaciones de repositorios, fuentes de datos (Drift/Supabase) y DTOs (Mappers).
-  - **Presentation:** Widgets de Flutter y providers de Riverpod.
-- **Riverpod:** Usa `@riverpod` annotations para la generación automática de providers.
+- **Melos Structure:** Packages must be divided into `core`, `ui`, and `features`.
+- **Clean Architecture Layers:**
+  - **Domain:** Entities and contracts (interfaces). No external dependencies.
+  - **Data:** Repository implementations, data sources (Drift/Supabase), and DTOs (Mappers).
+  - **Presentation:** Flutter widgets and Riverpod providers.
+- **Riverpod:** Use `@riverpod` annotations for automatic provider generation.
